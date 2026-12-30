@@ -68,3 +68,7 @@ pnpm-debug.log*
 .vscode/
 *.swp
 *.swo
+
+
+# TypeScript build cache
+*.tsbuildinfo
