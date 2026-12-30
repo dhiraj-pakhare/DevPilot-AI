@@ -15,12 +15,18 @@ export async function POST(
     );
   }
 
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    "X-Approval-Token": token,
+  };
+  const backendToken = (process.env.BACKEND_API_TOKEN || "").trim();
+  if (backendToken) {
+    headers["X-Backend-Token"] = backendToken;
+  }
+
   const upstream = await fetch(`${BACKEND_URL}/api/tasks/${encodeURIComponent(id)}/pull-request`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Approval-Token": token,
-    },
+    headers,
     cache: "no-store",
   });
 

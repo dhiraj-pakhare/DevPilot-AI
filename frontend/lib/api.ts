@@ -19,9 +19,9 @@ import type {
   TestRunItem,
 } from "@/types/api";
 
-export const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000"
-).replace(/\/$/, "");
+// Browser requests always route through the same-origin Next.js server-side proxy
+// so BACKEND_API_TOKEN, APPROVAL_API_TOKEN, and the tunnel URL stay server-side.
+export const API_BASE_URL = "/api/proxy";
 
 export class ApiError extends Error {
   status: number;
@@ -45,8 +45,11 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
+  // Strip leading `/api` when routing through `/api/proxy` so `/api/health` -> `/api/proxy/health`.
+  const normalizedPath = baseUrl === "/api/proxy" ? path.replace(/^\/api(?=\/|$)/, "") : path;
+
   try {
-    const response = await fetch(`${baseUrl}${path}`, {
+    const response = await fetch(`${baseUrl}${normalizedPath}`, {
       ...rest,
       headers: {
         "Content-Type": "application/json",

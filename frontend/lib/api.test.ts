@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApiError, apiRequest } from "./api";
 import { formatBytes, statusColorClasses } from "./utils";
+import { isAllowedProxyRoute } from "./proxyAllowlist";
 
 describe("API client", () => {
   afterEach(() => {
@@ -55,5 +56,21 @@ describe("Utils", () => {
     expect(statusColorClasses("failed")).toContain("red");
     expect(statusColorClasses("running")).toContain("blue");
     expect(statusColorClasses("needs_review")).toContain("amber");
+  });
+});
+
+describe("Proxy allowlist", () => {
+  it("allows documented routes and methods", () => {
+    expect(isAllowedProxyRoute("GET", "health")).toBe(true);
+    expect(isAllowedProxyRoute("POST", "repositories/connect")).toBe(true);
+    expect(isAllowedProxyRoute("GET", "tasks/abc-123/stream")).toBe(true);
+    expect(isAllowedProxyRoute("POST", "tasks/abc-123/test")).toBe(true);
+  });
+
+  it("blocks arbitrary paths, traversal, and disallowed methods", () => {
+    expect(isAllowedProxyRoute("GET", "../etc/passwd")).toBe(false);
+    expect(isAllowedProxyRoute("DELETE", "repositories/1")).toBe(false);
+    expect(isAllowedProxyRoute("GET", "admin/secrets")).toBe(false);
+    expect(isAllowedProxyRoute("POST", "tasks/abc-123/approval")).toBe(false);
   });
 });

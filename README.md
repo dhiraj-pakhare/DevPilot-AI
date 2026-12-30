@@ -15,14 +15,14 @@ DevPilot AI accepts a GitHub repository and an engineering task, analyzes the co
 
 ## Current Status
 
-**Phase 11 — Evaluation, Security and Observability**
-- Phases 1–10 complete: monorepo, repo cloning/inspection, hybrid retrieval, Gemini/Ollama LLM gateway, LangGraph workflow, Developer Agent, Docker test runner, Debugger + bounded retry + Code Reviewer, authenticated Human Approval + draft GitHub PR automation, dark-first Next.js dashboard with SSE streaming
-- Phase 11 implemented (no public deployment / Phase 12 yet):
-  - 40-case reproducible benchmark (`evals/benchmark.jsonl`: 15 bug fixes, 10 features, 10 test gen, 5 refactors)
-  - Evaluation runner & exact metric calculator with JSON/Markdown reports (`evals/evaluation_runner.py`)
-  - Request correlation IDs (`X-Correlation-ID`) & redacting structured JSON log formatter
-  - Real persisted observability endpoint (`GET /api/metrics`) wired into the Dashboard
-  - Security audit threat model, regression tests, and docs (`docs/evaluation.md`, `docs/security.md`, `docs/observability.md`)
+**Phase 12 — Deployment & Production Integration**
+- Phases 1–11 complete: monorepo, repo cloning/inspection, hybrid retrieval, Gemini/Ollama LLM gateway, LangGraph workflow, Developer Agent, Docker test runner, Debugger + bounded retry + Code Reviewer, authenticated Human Approval + draft GitHub PR automation, dark-first Next.js dashboard with SSE streaming, 40-case benchmark + observability + security audit
+- Phase 12 implemented (zero-cost hybrid Vercel + Cloudflare Tunnel + local Mac):
+  - Same-origin Next.js server-side proxy (`/api/proxy/[...path]`) keeping `BACKEND_API_TOKEN`, `APPROVAL_API_TOKEN`, and tunnel URLs strictly server-side
+  - Explicit route/method allowlist and unbuffered SSE streaming through the proxy
+  - Backend token auth (`BACKEND_API_TOKEN` / `BACKEND_AUTH_REQUIRED`), request size limit (`413`), sliding-window rate limit (`429`), restricted CORS, and prod OpenAPI disable
+  - Operational scripts (`infrastructure/scripts/{start_backend,check_backend,start_tunnel}.sh`)
+  - Deployment guides: [docs/deployment.md](docs/deployment.md), [docs/cloudflare-tunnel.md](docs/cloudflare-tunnel.md), [docs/vercel.md](docs/vercel.md), [docs/production-security.md](docs/production-security.md)
 
 ## Hardware & Resource Limits
 

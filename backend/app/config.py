@@ -85,6 +85,12 @@ class Settings(BaseSettings):
     max_debug_attempts: int = 3
     max_total_test_runs: int = 4
 
+    # Deployment & Backend Security (Phase 12)
+    backend_api_token: str = ""
+    backend_auth_required: bool = False
+    max_request_body_bytes: int = 2 * 1024 * 1024  # 2 MB
+    rate_limit_per_minute: int = 120
+
     @property
     def cors_origin_list(self) -> List[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]

@@ -22,12 +22,18 @@ export async function POST(
     return NextResponse.json({ detail: "Invalid JSON request body." }, { status: 400 });
   }
 
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    "X-Approval-Token": token,
+  };
+  const backendToken = (process.env.BACKEND_API_TOKEN || "").trim();
+  if (backendToken) {
+    headers["X-Backend-Token"] = backendToken;
+  }
+
   const upstream = await fetch(`${BACKEND_URL}/api/tasks/${encodeURIComponent(id)}/reject`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Approval-Token": token,
-    },
+    headers,
     body: JSON.stringify(body),
     cache: "no-store",
   });

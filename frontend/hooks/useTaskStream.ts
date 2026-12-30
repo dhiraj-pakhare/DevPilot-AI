@@ -54,7 +54,7 @@ export function useTaskStream(executionId: string, initialTask: TaskDetail | nul
 
     if (typeof window !== "undefined" && "EventSource" in window) {
       setConnectionMode("sse");
-      eventSource = new EventSource(`${API_BASE_URL}/api/tasks/${encodeURIComponent(executionId)}/stream`);
+      eventSource = new EventSource(`${API_BASE_URL}/tasks/${encodeURIComponent(executionId)}/stream`);
 
       eventSource.addEventListener("state", (event) => {
         const msg = event as MessageEvent<string>;
